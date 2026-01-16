@@ -36,6 +36,20 @@ services:
     networks:
       - fullstack-challenge-network
 
+  fullstack-challenge-front:
+    build:
+      context: ../FullstackChallenge-UI
+      args:
+        VITE_API_URL: http://fullstack-challenge-back:8080
+      dockerfile: dockerfile
+    container_name: fullstack-challenge-front
+    ports:
+      - "3000:3000"
+    networks:
+      - fullstack-challenge-network
+    depends_on:
+      - fullstack-challenge-back
+
 networks:
   fullstack-challenge-network:
     driver: bridge
