@@ -33,6 +33,7 @@ public class ProductService implements ProductUseCase {
     @Override
     public Product updateProduct(Long id, Product product) {
         if(existsById(id)) {
+            product.setId(id);
             return productRepository.save(product);
         } else {
             throw new ProductNotFoundException(id);
